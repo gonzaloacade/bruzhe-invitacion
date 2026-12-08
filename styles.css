@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+:root {
+  --navy: #102b45;
+  --deep: #081a2b;
+  --gold: #f4bd54;
+  --cream: #fff1cf;
+  --red: #a92d27;
+}
+body {
+  margin: 0; min-height: 100vh; color: #fff;
+  font-family: "Roboto", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(41,105,139,.55), transparent 42%),
+    linear-gradient(160deg, #163d59 0%, #0b263d 52%, #061522 100%);
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .24;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.ocean-glow { position: fixed; width: 420px; height: 420px; border-radius: 50%;
+  background: rgba(28,145,177,.12); filter: blur(55px); top: 25%; left: 50%; transform: translateX(-50%); }
+.scene { position: relative; z-index: 1; width: min(100% - 28px, 650px); margin: 0 auto;
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 38px 0 28px; text-align: center; }
+.eyebrow { margin: 0 0 8px; color: var(--gold); letter-spacing: 3px; font-size: .76rem; font-weight: 800; }
+h1 { font-family: "Pirata One", Georgia, serif; font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1.05; margin: 0; text-shadow: 0 4px 0 #061522; }
+.instruction { color: #d6e6ed; margin: 12px 0 26px; font-size: .95rem; }
+.envelope-wrap { width: min(88vw, 390px); height: 250px; perspective: 1000px; margin: 0 auto 20px; }
+.envelope { border: 0; padding: 0; position: relative; width: 100%; height: 215px; margin-top: 25px;
+  background: transparent; cursor: pointer; filter: drop-shadow(0 18px 18px rgba(0,0,0,.35)); }
+.envelope-back { position: absolute; inset: 0; background: #d9a44e; border-radius: 10px; }
+.envelope-front { position: absolute; inset: 0; border-radius: 10px;
+  background: linear-gradient(145deg, #f2c66f, #bd7c32);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%); }
+.envelope-front::after { content:""; position:absolute; inset:0; background:linear-gradient(35deg, rgba(103,49,16,.22), transparent 55%); }
+.envelope-flap { position: absolute; inset: 0 0 auto; height: 60%; background: linear-gradient(160deg,#ffe09a,#d69b48);
+  clip-path: polygon(0 0,100% 0,50% 100%); transform-origin: top; transition: transform .85s ease; z-index: 4; }
+.seal { position:absolute; z-index:5; left:50%; top:55%; transform:translate(-50%,-50%);
+  width:64px; height:64px; display:grid; place-items:center; border-radius:50%;
+  color:#fff2d0; background:radial-gradient(circle at 35% 30%,#d84c3c,#84201e 75%);
+  border:3px solid #f4c66e; box-shadow:0 3px 9px #653016; font-size:2rem; transition:opacity .3s; }
+.letter-peek { position:absolute; z-index:2; width:84%; height:190px; left:8%; bottom:8px; border-radius:7px;
+  background:linear-gradient(#fff0c9,#e7c58c); color:#422b17; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; padding:20px; font-family:"Pirata One",Georgia,serif; font-size:1.5rem;
+  transition:transform .9s ease; }
+.mini-skull { font-size:2.6rem; color:#a62d25; }
+.envelope.open .envelope-flap { transform:rotateX(180deg); z-index:1; }
+.envelope.open .letter-peek { transform:translateY(-105px); }
+.envelope.open .seal { opacity:0; }
+.invitation { width:min(100%, 520px); padding:24px clamp(18px,5vw,34px) 26px; margin:0 auto;
+  color:#3b2819; background:linear-gradient(135deg,#fff2d1,#e9c58b);
+  border:7px solid #9a5c28; outline:2px solid #f3cf82; border-radius:8px;
+  box-shadow:0 20px 45px rgba(0,0,0,.4); position:relative;
+  opacity:0; visibility:hidden; transform:translateY(35px) scale(.94); max-height:0; overflow:hidden;
+  transition:opacity .7s, transform .7s, max-height .9s, margin .5s, visibility .7s; }
+.invitation.show { opacity:1; visibility:visible; transform:translateY(0) scale(1); max-height:1200px; margin:4px auto 22px; }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#8b2a20; font-weight:800; font-size:.7rem; letter-spacing:1.5px; }
+.wanted { border:2px solid #8b2a20; padding:5px 8px; transform:rotate(-4deg); }
+.bounty { color:#76502b; }
+.luffy { display:block; width:clamp(125px,38vw,180px); aspect-ratio:1; object-fit:cover; border-radius:50%;
+  border:5px solid #a76b2d; margin:18px auto 10px; box-shadow:0 5px 12px #9c7444; }
+.small-intro { margin:8px 0 5px; font-family:"Pirata One",Georgia,serif; font-size:1.15rem; }
+h2 { margin:5px 0 14px; font-family:"Pirata One",Georgia,serif; font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.08; color:#472b17; }
+h2 span { color:#a52c22; text-shadow:1px 1px #f6d79c; }
+.parchment { display:block; width:min(100%,350px); max-height:150px; object-fit:contain; margin:0 auto 14px; border-radius:5px; }
+.details { display:grid; gap:10px; text-align:left; background:rgba(255,255,255,.4); border:1px dashed #a66c35; border-radius:10px; padding:14px; }
+.detail { display:flex; align-items:center; gap:12px; }
+.detail-icon { font-size:1.55rem; width:32px; text-align:center; }
+.detail div { display:flex; flex-direction:column; gap:3px; }
+.detail small { color:#8d3025; font-weight:800; letter-spacing:1.5px; font-size:.65rem; }
+.detail strong { font-size:1rem; }
+.subdetail { color:#684b30; font-size:.88rem; }
+.closing { font-family:"Pirata One",Georgia,serif; font-size:1.25rem; margin:17px 0 14px; }
+.close-card { border:0; border-radius:999px; padding:11px 20px; color:#fff5dc; background:#173c58; font-weight:700; cursor:pointer; }
+.close-card:hover { background:#245777; }
+.footer-note { color:#a9c3d0; font-size:.75rem; margin:12px 0 0; }
+@media (max-width:420px) {
+  .scene { padding-top:30px; }
+  .envelope-wrap { height:225px; }
+  .envelope { height:190px; }
+  .invitation { border-width:5px; }
+  .detail strong { font-size:.93rem; }
+}

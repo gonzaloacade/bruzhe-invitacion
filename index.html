@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b45">
+  <title>¡Cumple de Bruzhe! | One Piece</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ocean-glow"></div>
+  <main class="scene">
+    <p class="eyebrow">☠️ ¡ATENCIÓN, NAKAMAS! ☠️</p>
+    <h1>¡Tenés una invitación especial!</h1>
+    <p class="instruction" id="instruction">Tocá el sobre para descubrir el tesoro</p>
+
+    <section class="envelope-wrap" aria-label="Sobre de invitación">
+      <button class="envelope" id="openEnvelope" type="button" aria-label="Abrir invitación">
+        <span class="envelope-back"></span>
+        <span class="letter-peek">
+          <span class="mini-title">¡Estás invitado!</span>
+          <span class="mini-skull">☠</span>
+        </span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="seal"><span>☠</span></span>
+      </button>
+    </section>
+
+    <article class="invitation" id="invitation" aria-hidden="true">
+      <div class="card-top">
+        <span class="wanted">¡SE BUSCA!</span>
+        <span class="bounty">UNA GRAN AVENTURA</span>
+      </div>
+      <img class="luffy" src="assets/luffy.webp" alt="Luffy de One Piece">
+      <p class="small-intro">La tripulación tiene el agrado de invitarte a celebrar...</p>
+      <h2>¡El cumpleaños N° 10<br>de <span>BRUZHE</span>!</h2>
+      <img class="parchment" src="assets/pergamino-one-piece.webp" alt="Pergamino de One Piece: No soy pirata, pero tuve la fortuna de encontrarme un tesoro como tú">
+      <div class="details">
+        <div class="detail">
+          <span class="detail-icon">📅</span>
+          <div><small>¿CUÁNDO?</small><strong>Domingo 13 de noviembre</strong></div>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">⏰</span>
+          <div><small>¿A QUÉ HORA?</small><strong>12:00 hs</strong></div>
+        </div>
+        <div class="detail">
+          <span class="detail-icon">📍</span>
+          <div><small>¿DÓNDE?</small><strong>Sargento Cabral al 135</strong><span class="subdetail">Barrio San Francisco</span></div>
+        </div>
+      </div>
+      <p class="closing">¡Prepará tu espíritu pirata y vení a compartir esta aventura! 🏴‍☠️</p>
+      <button class="close-card" id="closeInvitation" type="button">Cerrar invitación</button>
+    </article>
+
+    <p class="footer-note">Una aventura, una tripulación y un cumpleaños inolvidable.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

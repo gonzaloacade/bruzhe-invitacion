@@ -1,0 +1,11 @@
+INVITACIÓN ONE PIECE - CUMPLEAÑOS DE BRUZHE
+
+1. Extraé el ZIP en tu computadora.
+2. Abrí la carpeta invitacion_one_piece_bruzhe con Visual Studio Code.
+3. Abrí index.html en el navegador (podés usar la extensión Live Server).
+4. Para cambiar textos, editá index.html.
+5. Las dos imágenes están dentro de la carpeta assets. No cambies sus nombres salvo que también actualices las rutas del HTML.
+
+IMPORTANTE:
+La invitación conserva la fecha que enviaste: “Domingo 13 de noviembre”, sin año.
+Antes de compartirla, verificá el año para confirmar que el día de la semana coincida.
